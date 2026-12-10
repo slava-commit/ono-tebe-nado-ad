@@ -1,7 +1,7 @@
 main {
   display: flex;
   flex-direction: column;
-  gap: 183px;
+  gap: 0;
 }
 
 .content-section {
@@ -11,9 +11,9 @@ main {
 
 .header {
   display: grid;
-  grid-template-columns: 1.51fr 2fr 1.5fr;
+  grid-template-columns: 1fr min-content 1fr;
   align-items: center;
-  padding: 92px 51px 89px;
+  padding: 92px 50px 96px;
 }
 
 .header__links-list {
@@ -47,11 +47,13 @@ main {
   display: block;
   justify-self: center;
   align-self: center;
-  width: 140px;
+  width: 148px;
 }
 
 .header__logo-image {
-  width: 100%;
+  display: block;
+  height: 105px;
+  object-fit: contain;
 }
 
 .address {
@@ -59,6 +61,7 @@ main {
 }
 
 .header__address {
+  width: 240px;
   justify-self: end;
   font-style: inherit;
 }
@@ -71,14 +74,17 @@ main {
 }
 
 .address__address-text {
+  max-width: 220px;
   font-size: 18px;
   line-height: 1.35;
 }
 
 .cover {
   position: relative;
-  padding: 165px 50px 50px 50px;
+  min-height: 757px;
+  padding: 165px 50px 50px;
   background-image: url(../images/cover.jpg);
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -110,36 +116,24 @@ main {
 
 .aligned-text {
   display: block;
+  margin-right: -30px;
 }
 
 .aligned-text_center {
-  line-height: 1;
   text-align: center;
 }
 
 .aligned-text_right {
-  line-height: 1;
   text-align: right;
-}
-
-.letter-spacing-extended {
-  letter-spacing: 60px;
-}
-
-/* Убирает ненужный отступ в конце слова, создаваемый свойством letter-spacing всего элемента */
-
-.remove-spacing {
-  letter-spacing: normal;
 }
 
 .cover__description {
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  gap: 78px;
-  padding: 136px 0 0;
+  margin-top: 106px;
 }
 
 .cover__description-text {
@@ -152,12 +146,12 @@ main {
 
 .bet-button {
   border: 1px #FFF solid;
-  padding: 14px 32px;
+  padding: 11px 32px;
   color: #FFF;
   font-family: 'Raleway', sans-serif;
   font-weight: normal;
   font-size: 22px;
-  line-height: 1;
+  line-height: 27px;
   text-transform: uppercase;
   background-color: transparent;
   cursor: pointer;
@@ -169,31 +163,33 @@ main {
 }
 
 .lots {
-  padding: 0 50px;
+  width: auto;
+  margin: 180px 24px 0;
 }
 
 .lots__heading {
-  padding: 0 0 30px 40px;
+  margin: 0 0 27px 40px;
   font-weight: bold;
   font-size: 40px;
-  line-height: 1;
+  line-height: 1.175;
   text-transform: uppercase;
 }
 
 .lots__card-list {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  column-gap: 25px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
   list-style: none;
 }
 
-.lost__card-list-item {
-  height: 100%;
+.lots__card-list-item {
+  min-height: 596px;
 }
 
 .card-link {
   display: block;
   height: 100%;
+  text-decoration: none;
 }
 
 .card {
@@ -201,26 +197,28 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 30px;
-  width: auto;
+  gap: 24px;
   height: 100%;
-  padding: 50px 40px;
+  padding: 48px 40px;
 }
 
 .card_type_film {
   background-image: url(../images/card-lot-01.jpg);
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .card_type_book {
   background-image: url(../images/card-lot-02.jpg);
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .card_type_picture {
   background-image: url(../images/card-lot-03.jpg);
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -255,9 +253,10 @@ main {
 
 .about {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  column-gap: 24px;
-  padding: 0 50px;
+  grid-template-columns: 334px 1fr;
+  gap: 25px;
+  width: auto;
+  margin: 154px 24px 0;
 }
 
 .about__column {
@@ -265,7 +264,7 @@ main {
 }
 
 .about__column_text {
-  grid-column: 2/4;
+  grid-column: 2;
 }
 
 .about__logo {
@@ -283,33 +282,35 @@ main {
 }
 
 .about__title {
-  padding: 100px 0 104px;
+  margin: 101px 0 100px;
   font-weight: bold;
   font-size: 40px;
-  line-height: 1;
+  line-height: 1.175;
   text-transform: uppercase;
 }
 
 .about__text {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 24px;
 }
 
 .about__text p {
   font-size: 20px;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 180px 50px 80px;
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  align-items: start;
+  gap: 25px;
+  padding: 180px 50px 82px;
 }
 
 .footer__social-icon {
-  width: auto;
-  height: 48px;
+  display: block;
+  width: 48px;
 }
 
 .footer__menu-list {
@@ -329,6 +330,7 @@ main {
 
 .footer__social-list {
   display: flex;
+  justify-content: flex-end;
   gap: 48px;
   list-style: none;
 }
